@@ -1,0 +1,6 @@
+{
+  "name": "The Digital GuruJi",
+  "description": "Modern, high-performance digital marketing agency platform for growth-focused businesses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
