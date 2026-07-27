@@ -4,9 +4,10 @@ import { Phone, Mail, MessageSquare, Instagram, Facebook, Linkedin, ArrowUp, Spa
 interface FooterProps {
   onNavigate: (sectionId: string) => void;
   onOpenConsultation: () => void;
+  onOpenPrivacyPolicy?: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }) => {
+export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation, onOpenPrivacyPolicy }) => {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -45,14 +46,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
               Quick Navigation
             </h4>
             <ul className="space-y-2 text-xs text-neutral-400">
-              {['home', 'services', 'about', 'blog', 'reviews', 'contact'].map((id) => (
+              {['home', 'services', 'about', 'blog', 'reviews', 'contact', 'privacy'].map((id) => (
                 <li key={id}>
                   <button
-                    onClick={() => onNavigate(id)}
+                    onClick={() => {
+                      if (id === 'privacy' && onOpenPrivacyPolicy) {
+                        onOpenPrivacyPolicy();
+                      } else {
+                        onNavigate(id);
+                      }
+                    }}
                     id={`footer-nav-${id}`}
                     className="hover:text-white transition-colors capitalize text-left"
                   >
-                    {id === 'about' ? 'About Us' : id === 'contact' ? 'Contact Us' : id}
+                    {id === 'about' ? 'About Us' : id === 'contact' ? 'Contact Us' : id === 'privacy' ? 'Privacy Policy' : id}
                   </button>
                 </li>
               ))}
@@ -150,7 +157,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 space-y-4 sm:space-y-0">
-          <p>© 2026 The Digital GuruJi. All rights reserved.</p>
+          <div className="flex items-center space-x-4">
+            <p>© 2026 The Digital GuruJi. All rights reserved.</p>
+            {onOpenPrivacyPolicy && (
+              <button
+                onClick={onOpenPrivacyPolicy}
+                id="footer-privacy-btn"
+                className="hover:text-white transition-colors underline decoration-neutral-700 underline-offset-4"
+              >
+                Privacy Policy
+              </button>
+            )}
+          </div>
           <p className="font-mono text-[11px] text-neutral-400">
             Founded by <span className="text-white font-semibold">Anany Kayal</span>, CEO & Founder
           </p>

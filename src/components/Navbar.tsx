@@ -8,6 +8,7 @@ interface NavbarProps {
   onOpenConsultation: () => void;
   onOpenAuth: () => void;
   onOpenBookings: () => void;
+  onOpenPrivacyPolicy?: () => void;
   currentUser: User;
   userBookings: Booking[];
   onLogout: () => void;
@@ -19,6 +20,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenConsultation,
   onOpenAuth,
   onOpenBookings,
+  onOpenPrivacyPolicy,
   currentUser,
   userBookings,
   onLogout
@@ -45,11 +47,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'About Us', id: 'about' },
     { label: 'Blog', id: 'blog' },
     { label: 'Reviews', id: 'reviews' },
-    { label: 'Contact Us', id: 'contact' }
+    { label: 'Contact Us', id: 'contact' },
+    { label: 'Privacy Policy', id: 'privacy' }
   ];
 
   const handleNavClick = (id: string) => {
-    onNavigate(id);
+    if (id === 'privacy' && onOpenPrivacyPolicy) {
+      onOpenPrivacyPolicy();
+    } else {
+      onNavigate(id);
+    }
     setMobileMenuOpen(false);
   };
 

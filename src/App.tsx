@@ -19,6 +19,7 @@ import { UserBookingsModal } from './components/modals/UserBookingsModal';
 import { ReviewModal } from './components/modals/ReviewModal';
 import { ServiceDetailModal } from './components/modals/ServiceDetailModal';
 import { BlogReaderModal } from './components/modals/BlogReaderModal';
+import { PrivacyPolicyModal } from './components/modals/PrivacyPolicyModal';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -29,6 +30,7 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [bookingsModalOpen, setBookingsModalOpen] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
+  const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
 
@@ -142,6 +144,7 @@ export default function App() {
         onOpenConsultation={() => handleOpenConsultation()}
         onOpenAuth={() => setAuthModalOpen(true)}
         onOpenBookings={() => setBookingsModalOpen(true)}
+        onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
         currentUser={currentUser}
         userBookings={userBookings}
         onLogout={handleLogout}
@@ -185,6 +188,7 @@ export default function App() {
       <Footer
         onNavigate={handleNavigate}
         onOpenConsultation={() => handleOpenConsultation()}
+        onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
       />
 
       {/* Floating Interactive Elements */}
@@ -228,6 +232,12 @@ export default function App() {
       <BlogReaderModal
         post={selectedBlogPost}
         onClose={() => setSelectedBlogPost(null)}
+        onOpenConsultation={() => handleOpenConsultation()}
+      />
+
+      <PrivacyPolicyModal
+        isOpen={privacyModalOpen}
+        onClose={() => setPrivacyModalOpen(false)}
         onOpenConsultation={() => handleOpenConsultation()}
       />
 
