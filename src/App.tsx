@@ -10,7 +10,6 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { FloatingGoogleChat } from './components/FloatingGoogleChat';
 import { MobileStickyCTA } from './components/MobileStickyCTA';
 
 // Modals
@@ -20,7 +19,6 @@ import { UserBookingsModal } from './components/modals/UserBookingsModal';
 import { ReviewModal } from './components/modals/ReviewModal';
 import { ServiceDetailModal } from './components/modals/ServiceDetailModal';
 import { BlogReaderModal } from './components/modals/BlogReaderModal';
-import { GoogleChatModal } from './components/modals/GoogleChatModal';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -31,7 +29,6 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [bookingsModalOpen, setBookingsModalOpen] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
-  const [googleChatModalOpen, setGoogleChatModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
 
@@ -145,7 +142,6 @@ export default function App() {
         onOpenConsultation={() => handleOpenConsultation()}
         onOpenAuth={() => setAuthModalOpen(true)}
         onOpenBookings={() => setBookingsModalOpen(true)}
-        onOpenGoogleChat={() => setGoogleChatModalOpen(true)}
         currentUser={currentUser}
         userBookings={userBookings}
         onLogout={handleLogout}
@@ -192,7 +188,6 @@ export default function App() {
       />
 
       {/* Floating Interactive Elements */}
-      <FloatingGoogleChat onOpen={() => setGoogleChatModalOpen(true)} />
       <FloatingWhatsApp />
       <MobileStickyCTA onOpenConsultation={() => handleOpenConsultation()} />
 
@@ -234,11 +229,6 @@ export default function App() {
         post={selectedBlogPost}
         onClose={() => setSelectedBlogPost(null)}
         onOpenConsultation={() => handleOpenConsultation()}
-      />
-
-      <GoogleChatModal
-        isOpen={googleChatModalOpen}
-        onClose={() => setGoogleChatModalOpen(false)}
       />
 
     </div>

@@ -58,15 +58,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLogin }
         {/* Header */}
         <div className="p-5 bg-black border-b border-neutral-800 flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="bg-white px-2 py-1 rounded-lg border border-neutral-300 flex items-center justify-center">
-              <img
-                src="/logo.jpg"
-                alt="The Digital GuruJi Logo"
-                className="h-6 w-auto object-contain rounded"
-                referrerPolicy="no-referrer"
-              />
-            </div>
-            <span className="text-xs font-bold text-white uppercase tracking-wider">
+            <span className="text-sm font-black text-white tracking-tight">
+              The Digital <span className="text-neutral-400">GuruJi</span>
+            </span>
+            <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-wider ml-2 px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800">
               Client Portal
             </span>
           </div>
@@ -108,7 +103,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLogin }
         {/* Form Body */}
         <div className="p-6 space-y-4">
           {error && (
-            <div className="p-2.5 bg-red-950/60 border border-red-800 text-red-300 text-xs rounded-lg">
+            <div className="p-2.5 bg-neutral-900 border border-neutral-700 text-neutral-200 text-xs rounded-lg">
               {error}
             </div>
           )}

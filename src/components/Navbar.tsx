@@ -8,7 +8,6 @@ interface NavbarProps {
   onOpenConsultation: () => void;
   onOpenAuth: () => void;
   onOpenBookings: () => void;
-  onOpenGoogleChat?: () => void;
   currentUser: User;
   userBookings: Booking[];
   onLogout: () => void;
@@ -20,7 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenConsultation,
   onOpenAuth,
   onOpenBookings,
-  onOpenGoogleChat,
   currentUser,
   userBookings,
   onLogout
@@ -71,13 +69,15 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center space-x-2 text-left group focus:outline-none"
             id="brand-logo-btn"
           >
-            <div className="bg-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl border border-neutral-200 flex items-center justify-center shadow-lg group-hover:scale-[1.02] transition-all overflow-hidden">
-              <img
-                src="/logo.jpg"
-                alt="The Digital GuruJi Logo"
-                className="h-12 sm:h-16 md:h-20 lg:h-22 w-auto object-contain max-w-[220px] sm:max-w-[320px] md:max-w-[420px] lg:max-w-[480px]"
-                referrerPolicy="no-referrer"
-              />
+            <div className="flex items-center space-x-3 py-1 group-hover:opacity-90 transition-opacity">
+              <div className="flex flex-col text-left">
+                <span className="text-lg sm:text-xl font-black tracking-tight text-white leading-none">
+                  The Digital <span className="text-neutral-400">GuruJi</span>
+                </span>
+                <span className="text-[10px] text-neutral-400 tracking-wider font-mono uppercase mt-1">
+                  Growth & Marketing Agency
+                </span>
+              </div>
             </div>
           </button>
 
@@ -107,18 +107,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action Controls */}
           <div className="hidden lg:flex items-center space-x-3">
-            {/* Google Chat Button */}
-            {onOpenGoogleChat && (
-              <button
-                onClick={onOpenGoogleChat}
-                id="header-google-chat-btn"
-                className="inline-flex items-center justify-center px-3 py-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500 hover:text-black border border-emerald-500/30 rounded-md transition-all duration-200 cursor-pointer"
-              >
-                <MessageSquare className="w-3.5 h-3.5 mr-1.5" />
-                <span>Google Chat</span>
-              </button>
-            )}
-
             {/* Book Free Demo Consultation Button */}
             <button
               onClick={onOpenConsultation}
@@ -193,7 +181,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           setProfileDropdownOpen(false);
                         }}
                         id="dropdown-logout"
-                        className="w-full text-left px-4 py-2 hover:bg-neutral-800 text-red-400 flex items-center"
+                        className="w-full text-left px-4 py-2 hover:bg-neutral-800 text-neutral-300 hover:text-white flex items-center"
                       >
                         <LogOut className="w-3.5 h-3.5 mr-2" />
                         Sign Out
@@ -278,7 +266,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setMobileMenuOpen(false);
                     }}
                     id="mobile-logout-btn"
-                    className="p-2 bg-neutral-800 rounded text-xs text-red-400"
+                    className="p-2 bg-neutral-800 rounded text-xs text-neutral-300 hover:text-white"
                   >
                     Logout
                   </button>
@@ -294,20 +282,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full text-center py-2 bg-neutral-900 border border-neutral-700 text-white text-xs font-bold rounded-md"
               >
                 Sign In / Register Account
-              </button>
-            )}
-
-            {onOpenGoogleChat && (
-              <button
-                onClick={() => {
-                  onOpenGoogleChat();
-                  setMobileMenuOpen(false);
-                }}
-                id="mobile-google-chat-btn"
-                className="w-full text-center py-2.5 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-bold text-xs rounded-md flex items-center justify-center space-x-2"
-              >
-                <MessageSquare className="w-3.5 h-3.5" />
-                <span>Open Google Chat</span>
               </button>
             )}
 

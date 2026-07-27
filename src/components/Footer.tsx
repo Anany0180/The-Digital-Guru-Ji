@@ -20,15 +20,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenConsultation }
           
           {/* Brand Column (2 cols wide on desktop) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="bg-white px-2.5 py-1.5 rounded-xl border border-neutral-300 inline-flex items-center justify-center shadow-md">
-                <img
-                  src="/logo.jpg"
-                  alt="The Digital GuruJi Logo"
-                  className="h-9 w-auto object-contain rounded"
-                  referrerPolicy="no-referrer"
-                />
-              </div>
+            <div className="flex items-center space-x-2.5">
+              <span className="text-xl font-black text-white tracking-tight">
+                The Digital <span className="text-neutral-400">GuruJi</span>
+              </span>
             </div>
 
             <p className="text-xs text-neutral-400 leading-relaxed max-w-sm">
