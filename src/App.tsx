@@ -20,6 +20,7 @@ import { ReviewModal } from './components/modals/ReviewModal';
 import { ServiceDetailModal } from './components/modals/ServiceDetailModal';
 import { BlogReaderModal } from './components/modals/BlogReaderModal';
 import { PrivacyPolicyModal } from './components/modals/PrivacyPolicyModal';
+import { LeadsInboxModal } from './components/modals/LeadsInboxModal';
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
@@ -31,6 +32,7 @@ export default function App() {
   const [bookingsModalOpen, setBookingsModalOpen] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [privacyModalOpen, setPrivacyModalOpen] = useState(false);
+  const [leadsInboxModalOpen, setLeadsInboxModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<Service | null>(null);
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
 
@@ -145,6 +147,7 @@ export default function App() {
         onOpenAuth={() => setAuthModalOpen(true)}
         onOpenBookings={() => setBookingsModalOpen(true)}
         onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
+        onOpenLeadsInbox={() => setLeadsInboxModalOpen(true)}
         currentUser={currentUser}
         userBookings={userBookings}
         onLogout={handleLogout}
@@ -189,6 +192,7 @@ export default function App() {
         onNavigate={handleNavigate}
         onOpenConsultation={() => handleOpenConsultation()}
         onOpenPrivacyPolicy={() => setPrivacyModalOpen(true)}
+        onOpenLeadsInbox={() => setLeadsInboxModalOpen(true)}
       />
 
       {/* Floating Interactive Elements */}
@@ -239,6 +243,11 @@ export default function App() {
         isOpen={privacyModalOpen}
         onClose={() => setPrivacyModalOpen(false)}
         onOpenConsultation={() => handleOpenConsultation()}
+      />
+
+      <LeadsInboxModal
+        isOpen={leadsInboxModalOpen}
+        onClose={() => setLeadsInboxModalOpen(false)}
       />
 
     </div>

@@ -9,6 +9,7 @@ interface NavbarProps {
   onOpenAuth: () => void;
   onOpenBookings: () => void;
   onOpenPrivacyPolicy?: () => void;
+  onOpenLeadsInbox?: () => void;
   currentUser: User;
   userBookings: Booking[];
   onLogout: () => void;
@@ -21,6 +22,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAuth,
   onOpenBookings,
   onOpenPrivacyPolicy,
+  onOpenLeadsInbox,
   currentUser,
   userBookings,
   onLogout
@@ -114,6 +116,19 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action Controls */}
           <div className="hidden lg:flex items-center space-x-3">
+            {/* Leads Inbox Button for Agency Owner */}
+            {onOpenLeadsInbox && (
+              <button
+                onClick={onOpenLeadsInbox}
+                id="header-cta-leads-inbox"
+                className="px-3 py-2 text-xs font-semibold text-neutral-200 bg-neutral-900 border border-neutral-700 hover:border-neutral-500 hover:text-white rounded-md transition-all flex items-center space-x-1.5"
+                title="View Website Contact Leads"
+              >
+                <Mail className="w-3.5 h-3.5 text-neutral-400" />
+                <span>Leads Inbox</span>
+              </button>
+            )}
+
             {/* Book Free Demo Consultation Button */}
             <button
               onClick={onOpenConsultation}
@@ -289,6 +304,20 @@ export const Navbar: React.FC<NavbarProps> = ({
                 className="w-full text-center py-2 bg-neutral-900 border border-neutral-700 text-white text-xs font-bold rounded-md"
               >
                 Sign In / Register Account
+              </button>
+            )}
+
+            {onOpenLeadsInbox && (
+              <button
+                onClick={() => {
+                  onOpenLeadsInbox();
+                  setMobileMenuOpen(false);
+                }}
+                id="mobile-leads-inbox-btn"
+                className="w-full text-center py-2 bg-neutral-900 border border-neutral-700 text-neutral-200 text-xs font-semibold rounded-md flex items-center justify-center space-x-1.5"
+              >
+                <Mail className="w-3.5 h-3.5" />
+                <span>Agency Leads Inbox</span>
               </button>
             )}
 
