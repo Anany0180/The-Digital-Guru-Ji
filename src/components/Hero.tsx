@@ -8,15 +8,15 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onExploreServices }) => {
   // Campaign Growth Estimator Widget state
-  const [dailyBudget, setDailyBudget] = useState<number>(500); // ₹500 per day default
+  const [dailyBudget, setDailyBudget] = useState<number>(1000); // ₹1000 per day default
   const [industry, setIndustry] = useState<string>('ecommerce');
 
   // Metrics based on industry category
   const categoryData: Record<string, { imprPerRupee: number; viewsPerRupee: number; avgLeadCost: number }> = {
-    ecommerce: { imprPerRupee: 20, viewsPerRupee: 15, avgLeadCost: 150 },   // ₹500/day => 10,000 impr, 7,500 views
-    b2b: { imprPerRupee: 18, viewsPerRupee: 14, avgLeadCost: 450 },         // ₹500/day => 9,000 impr, 7,000 views
-    realestate: { imprPerRupee: 16, viewsPerRupee: 12, avgLeadCost: 800 },  // ₹500/day => 8,000 impr, 6,000 views
-    local: { imprPerRupee: 22, viewsPerRupee: 16, avgLeadCost: 120 }        // ₹500/day => 11,000 impr, 8,000 views
+    ecommerce: { imprPerRupee: 20, viewsPerRupee: 15, avgLeadCost: 150 },   // ₹1,000/day => 20,000 impr, 15,000 views
+    b2b: { imprPerRupee: 18, viewsPerRupee: 14, avgLeadCost: 450 },         // ₹1,000/day => 18,000 impr, 14,000 views
+    realestate: { imprPerRupee: 16, viewsPerRupee: 12, avgLeadCost: 800 },  // ₹1,000/day => 16,000 impr, 12,000 views
+    local: { imprPerRupee: 22, viewsPerRupee: 16, avgLeadCost: 120 }        // ₹1,000/day => 22,000 impr, 16,000 views
   };
 
   const currentCat = categoryData[industry] || categoryData['ecommerce'];
@@ -163,7 +163,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onExploreService
                   </div>
                   <input
                     type="range"
-                    min="500"
+                    min="1000"
                     max="50000"
                     step="500"
                     value={dailyBudget}
@@ -172,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenConsultation, onExploreService
                     id="hero-calculator-spend-slider"
                   />
                   <div className="flex justify-between text-[10px] text-neutral-500 font-mono mt-1">
-                    <span>₹500/day</span>
+                    <span>₹1,000/day</span>
                     <span>₹10,000/day</span>
                     <span>₹50,000/day</span>
                   </div>

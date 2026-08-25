@@ -3,39 +3,39 @@ import { Review } from '../types';
 export const reviewsData: Review[] = [
   {
     id: 'rev-1',
-    name: 'Vikram Malhotra',
-    company: 'UrbanCraft Apparel',
-    role: 'Co-Founder & CMO',
+    name: 'Tejas Sinha',
+    company: 'Trident Marketers',
+    role: 'Founder & CEO',
     rating: 5,
-    reviewText: 'The Digital GuruJi transformed our Meta ad performance completely. Within 60 days, our ROAS jumped from 1.8x to 4.5x, and our monthly e-commerce sales doubled. Anany and his team are exceptionally analytical and proactive.',
+    reviewText: 'The Digital GuruJi transformed our Meta ad performance completely. Within 60 days, our ROAS jumped from 1.8x to 3.5x, and our monthly e-commerce sales doubled. Anany and his team are exceptionally analytical and proactive.',
     serviceUsed: 'Google & Meta Ads',
     date: 'July 10, 2026',
     verified: true,
-    avatarInitials: 'VM'
+    avatarInitials: 'TS'
   },
   {
     id: 'rev-2',
-    name: 'Priya Sharma',
-    company: 'Apex Health Clinic',
+    name: 'Radhika Tyagi',
+    company: 'Market Nova Digital',
     role: 'Managing Director',
     rating: 5,
-    reviewText: 'We went from zero organic traffic to dominating local SEO rankings for wellness searches in our region. Our appointment inquiries increased by 300%. The transparency and monthly performance reporting are unmatched.',
+    reviewText: 'We went from zero organic traffic to dominating local SEO rankings for wellness searches in our region. Our appointment inquiries increased by 200%. The transparency and monthly performance reporting are unmatched.',
     serviceUsed: 'SEO (Search Engine Optimization)',
     date: 'June 28, 2026',
     verified: true,
-    avatarInitials: 'PS'
+    avatarInitials: 'RT'
   },
   {
     id: 'rev-3',
-    name: 'Rohan Mehta',
-    company: 'Nova Tech Solutions',
-    role: 'Founder & CEO',
+    name: 'Shalinee Agarwal',
+    company: 'Shree Hans Boutique',
+    role: 'Founder',
     rating: 5,
     reviewText: 'The Digital GuruJi redesigned our company website into a lightning-fast custom web app. Our bounce rate dropped by 40% and contact form leads soared. Highly recommend their web development expertise!',
     serviceUsed: 'Website Designing & Development',
     date: 'June 15, 2026',
     verified: true,
-    avatarInitials: 'RM'
+    avatarInitials: 'SA'
   },
   {
     id: 'rev-4',

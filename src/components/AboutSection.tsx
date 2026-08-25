@@ -124,27 +124,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               {/* Founder Social Links */}
               <div className="flex items-center space-x-3 mt-8">
                 <a
-                  href="https://www.instagram.com/thedigitalguruji26?igsh=dGthbmVidnd6b3p4"
+                  href="https://www.instagram.com/kayalanany_0180?utm_source=ig_web_button_share_sheet&igsi=ZDNlZDc0MzIxNw=="
                   target="_blank"
                   rel="noopener noreferrer"
                   id="founder-instagram-link"
                   className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:text-white hover:border-white transition-all"
-                  aria-label="The Digital GuruJi Instagram"
+                  aria-label="Founder Instagram"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.facebook.com/share/17oYjrZvc3/"
+                  href="https://www.facebook.com/profile.php?id=61577599301466"
                   target="_blank"
                   rel="noopener noreferrer"
                   id="founder-facebook-link"
                   className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-300 hover:text-white hover:border-white transition-all"
-                  aria-label="The Digital GuruJi Facebook"
+                  aria-label="Founder Facebook"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/company/thedigitalguruji26/"
+                  href="https://www.linkedin.com/in/ananykayal0180"
                   target="_blank"
                   rel="noopener noreferrer"
                   id="founder-linkedin-link"
